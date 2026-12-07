@@ -155,7 +155,7 @@ main { padding-top: calc(env(safe-area-inset-top, 0px) + var(--topH) + 10px); pa
 /* Phones: the logo bubble and the light/dark bubble sit on either side of the page tabs, and the tabs shrink to fit between them */
 @media (max-width: 699px) {
   .top .in { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; padding: 8px max(10px, env(safe-area-inset-right, 0px)) 8px max(10px, env(safe-area-inset-left, 0px)); }
-  .secnav { grid-column: 2; justify-self: center; --ttw: min(70px, calc((100vw - 20px - 2 * var(--ttbh) - 12px - 8px) / 4)); grid-auto-columns: var(--ttw); }
+  .secnav { grid-column: 2; justify-self: center; --ttw: min(70px, calc((100vw - 20px - 2 * var(--ttbh) - 12px - 8px) / 5)); grid-auto-columns: var(--ttw); }
   .secnav .sec { font-size: 12.5px; letter-spacing: -.01em; }
 }
 @media (max-width: 374px) { .secnav .sec { font-size: 11.5px; letter-spacing: -.02em; } }
@@ -660,6 +660,190 @@ input[type="checkbox"]:checked + span { color: var(--dim); }
   .view.enter { animation: none; }
 }
 @media (prefers-reduced-transparency: reduce) { .fglass, .abar, .glassbar.up .pill { background: var(--bg2) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
+
+.secnav .sh { display: none; }
+@media (max-width: 420px) { .secnav .lg { display: none; } .secnav .sh { display: inline; } .secnav .sec { font-size: 12px; letter-spacing: -.015em; } }
+@media (max-width: 374px) { .secnav .sec { font-size: 11.5px; letter-spacing: -.02em; } }
+@media (max-width: 359px) { .secnav .sec { font-size: 10.5px; } }
+
+/* ---------- Job Search: every route into pathology. Route deck in gradient cards, then one route's own path, map, guide and resume ---------- */
+#v-jobs { --rc: var(--acc); }
+#v-jobs .jb-src { font: 400 13px/1.45 var(--display); color: var(--dim); margin: 14px 0 0; max-width: 80ch; }
+#v-jobs .center .jb-src { margin-inline: auto; }
+#v-jobs .jb-sub { font: 400 14px/1.4 var(--display); color: var(--dim); margin: 0; }
+#v-jobs .jb-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+#v-jobs .jb-in { max-width: 1240px; margin: 0 auto; }
+
+/* deck: Start Now first. iPad landscape: 3 columns with Start Now two wide, so the grid stays a clean 3 by 3 */
+.jb-deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px auto 0; max-width: 1240px; text-align: left; }
+.jb-deck .jb-dc.now { grid-column: span 2; }
+@media (max-width: 999px) { .jb-deck { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .jb-deck { grid-template-columns: minmax(0, 1fr); } .jb-deck .jb-dc.now { grid-column: auto; } }
+.jb-dc { position: relative; overflow: hidden; isolation: isolate; border: 0; font: inherit; border-radius: 22px; padding: 18px; display: grid; gap: 10px; align-content: start; text-align: left; cursor: pointer; min-height: 230px;
+  background: linear-gradient(150deg, var(--c), color-mix(in srgb, var(--c) 62%, #000)); color: #fff; box-shadow: 0 16px 34px -22px var(--c); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.jb-dc::after { content: ""; position: absolute; right: -26px; bottom: -30px; width: 170px; height: 170px; background: var(--wm) center/contain no-repeat; opacity: .13; z-index: -1; }
+@media (hover: hover) { .jb-dc:hover { transform: translateY(-2px); box-shadow: 0 22px 40px -22px var(--c); } }
+.jb-dc:focus-visible { outline: 3px solid var(--hi); outline-offset: 3px; }
+.jb-dc .rw { display: flex; align-items: center; gap: 10px; }
+.jb-dc .em { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.jb-dc .em svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.jb-dc .pl { font: 600 11.5px var(--display); letter-spacing: .02em; padding: 4px 10px; border-radius: 999px; margin-left: auto; background: rgba(255,255,255,.95); color: var(--c); }
+.jb-dc .go { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; margin-left: auto; background: rgba(255,255,255,.16); }
+.jb-dc .pl + .go { margin-left: 0; }
+.jb-dc .go svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.jb-dc h3 { font: 700 18px/1.15 var(--display); letter-spacing: -.02em; margin: 2px 0 0; color: #fff; }
+.jb-dc.now h3 { font-size: 20px; }
+.jb-dc .bl { font: 400 13.5px/1.42 var(--display); margin: 0; color: rgba(255,255,255,.88); text-wrap: pretty; }
+.jb-dc dl { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 8px; font: 400 13px/1.35 var(--display); }
+.jb-dc dl div { background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.3); border-radius: 12px; padding: 7px 10px; flex: 1 1 140px; }
+.jb-dc dt { font-size: 11.5px; color: rgba(255,255,255,.82); }
+.jb-dc dd { margin: 0; font-weight: 600; }
+.jb-mt { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.jb-mt span { font: 500 12px var(--display); color: rgba(255,255,255,.86); }
+.jb-meter { display: flex; gap: 4px; }
+.jb-meter i { width: 18px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.28); }
+.jb-meter i.on { background: #fff; }
+@media (max-width: 560px) { .jb-dc { padding: 16px; min-height: 0; } .jb-dc h3 { font-size: 17px; } .jb-dc.now h3 { font-size: 18px; } }
+
+/* route strip: back to all routes, and which route is open */
+.jb-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-block: 4px 0 !important; border-top: 0 !important; }
+.jb-bar .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.jb-cur { display: inline-flex; align-items: center; gap: 8px; font: 600 14px var(--display); color: var(--hi); }
+.jb-cur i { width: 12px; height: 12px; border-radius: 50%; background: var(--rc); }
+
+/* hero */
+.jb-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.jb-hero .giant { font-size: clamp(34px, 4.4vw, 52px); line-height: 1; }
+.jb-hero .lede { margin-left: 0; max-width: 56ch; text-wrap: pretty; }
+.jb-emb { aspect-ratio: 1.3; border-radius: 28px; background: linear-gradient(150deg, var(--rd), color-mix(in srgb, var(--rd) 55%, #000)); display: grid; place-items: center; position: relative; overflow: hidden; color: #fff; }
+.jb-emb > svg { width: 40%; height: auto; fill: none; stroke: #fff; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.jb-emb .cl { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 600 12.5px var(--display); color: rgba(255,255,255,.9); }
+.jb-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.jb-facts div { background: var(--card); border-radius: 14px; padding: 10px 12px; box-shadow: inset 0 0 0 .5px var(--rule); }
+.jb-facts b { display: block; font: 600 12px var(--display); color: var(--dim); }
+.jb-facts span { font: 600 14px/1.3 var(--display); color: var(--hi); }
+@media (max-width: 899px) { .jb-hero { grid-template-columns: minmax(0, 1fr); gap: 18px; } .jb-emb { aspect-ratio: 2.4; order: -1; } .jb-emb > svg { width: 22%; } .jb-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* journey */
+.jb-jour { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); position: relative; }
+.jb-jour::before { content: ""; position: absolute; left: 8%; right: 8%; top: 21px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--rc) 0 8%, var(--rule) 8%); }
+.jb-stop { text-align: center; position: relative; padding: 0 4px; }
+.jb-stop .c { width: 44px; height: 44px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; background: var(--card); box-shadow: inset 0 0 0 2px var(--rule); font: 700 15px var(--display); color: var(--dim); }
+.jb-stop.here .c { background: var(--rc); color: #fff; box-shadow: 0 0 0 6px color-mix(in srgb, var(--rc) 22%, transparent); }
+#v-jobs.jb-dk .jb-stop.here .c { color: #000; }
+.jb-stop b { display: block; font: 700 13.5px/1.2 var(--display); margin-top: 8px; color: var(--hi); }
+.jb-stop small { display: block; color: var(--dim); font-size: 12.5px; line-height: 1.3; margin-top: 2px; }
+@media (max-width: 699px) {
+  .jb-jour { grid-auto-flow: row; grid-auto-columns: auto; }
+  .jb-jour::before { left: 21px; right: auto; top: 10px; bottom: 10px; width: 3px; height: auto; background: linear-gradient(var(--rc) 0 10%, var(--rule) 10%); }
+  .jb-stop { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; text-align: left; padding: 6px 0; align-items: center; }
+  .jb-stop .c { margin: 0; } .jb-stop b { margin: 0; } }
+.jb-day { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.jb-day div { border-left: 3px solid var(--rc); padding: 2px 0 2px 12px; font-size: 15px; }
+.jb-day b { font: 600 12.5px var(--display); color: var(--dim); display: block; }
+@media (max-width: 699px) { .jb-day { grid-template-columns: minmax(0, 1fr); } }
+
+/* map and state report */
+.jb-mapw { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 899px) { .jb-mapw { grid-template-columns: minmax(0, 1fr); } }
+.jb-map { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+.jb-map .t { aspect-ratio: 1; border-radius: 22%; display: grid; place-items: center; font: 700 clamp(9px, 1vw, 12.5px) var(--display); cursor: pointer; border: 0; padding: 0; color: var(--hi); background: var(--faint); transition: transform .2s var(--ease), box-shadow .2s; }
+.jb-map .t.a { background: var(--rc); color: #fff; }
+#v-jobs.jb-dk .jb-map .t.a { color: #000; }
+.jb-map .t.m { background: color-mix(in srgb, var(--rc) 42%, var(--card)); }
+.jb-map .t.b { background: color-mix(in srgb, var(--rc) 14%, var(--card)); }
+.jb-map .t.n { background: repeating-linear-gradient(45deg, var(--faint) 0 4px, transparent 4px 8px); color: var(--dim); }
+.jb-map .t.sel { box-shadow: 0 0 0 2.5px var(--hi); transform: scale(1.1); position: relative; z-index: 2; }
+.jb-leg { display: flex; gap: 12px; flex-wrap: wrap; font: 500 12.5px var(--display); color: var(--dim); margin-top: 10px; }
+.jb-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -1px; margin-right: 5px; }
+.jb-rep { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--topH) + 16px); background: var(--card); border-radius: 22px; box-shadow: inset 0 0 0 .5px var(--rule), 0 18px 40px -28px rgba(0,0,0,.4); overflow: hidden; }
+.jb-rep .rh { padding: 16px 18px 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--rc) 18%, var(--card)), var(--card)); border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+.jb-rep .rb { padding: 14px 18px 18px; display: grid; gap: 14px; }
+.jb-rep .nm { font: 700 22px/1.1 var(--display); letter-spacing: -.03em; color: var(--hi); margin: 2px 0 8px; }
+.jb-badge { display: inline-flex; align-items: center; font: 700 12.5px var(--display); padding: 4px 10px; border-radius: 999px; }
+.jb-badge.a { background: var(--rc); color: #fff; } #v-jobs.jb-dk .jb-badge.a { color: #000; }
+.jb-badge.m { background: color-mix(in srgb, var(--rc) 30%, var(--card)); color: var(--hi); }
+.jb-badge.b, .jb-badge.n { background: var(--faint); color: var(--dim); }
+.jb-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.jb-stats div { background: var(--faint); border-radius: 12px; padding: 9px 11px; }
+.jb-stats b { display: block; font: 600 11.5px var(--display); color: var(--dim); }
+.jb-stats span { font: 600 14px/1.3 var(--display); color: var(--hi); }
+.jb-rl { list-style: none; margin: 0; padding: 0; }
+.jb-rl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.jb-rl li small { display: block; color: var(--dim); font-size: 12.5px; }
+.jb-rank { display: grid; gap: 6px; }
+.jb-rank button { display: flex; justify-content: space-between; gap: 10px; align-items: center; text-align: left; border: 0; cursor: pointer; padding: 10px 12px; min-height: 44px; border-radius: 12px; background: var(--faint); color: var(--fg); font: 600 14px var(--display); }
+.jb-x { border: 0; background: var(--faint); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; color: var(--hi); font: 600 18px var(--display); flex: none; display: none; }
+.jb-k { font: 600 13px var(--display); color: var(--dim); margin-bottom: 2px; }
+.jb-btn { background: var(--rc) !important; color: #fff !important; box-shadow: none !important; }
+#v-jobs.jb-dk .jb-btn { color: #000 !important; }
+.jb-scrim { display: none; }
+.jb-hint { display: none; }
+@media (max-width: 699px) {
+  .jb-rep { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 60; max-height: 82vh; overflow-y: auto; overscroll-behavior: contain; border-radius: 22px 22px 0 0; transform: translateY(105%); transition: transform .35s var(--ease); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .jb-rep.open { transform: none; }
+  .jb-rep::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--rule); margin: 8px auto 0; }
+  .jb-x { display: block; }
+  .jb-scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 55; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .jb-scrim.open { opacity: 1; pointer-events: auto; }
+  .jb-hint { display: block; }
+  .jb-top { display: none; } }
+
+/* guide */
+.jb-guide { display: grid; gap: 8px; max-width: 900px; }
+.jb-guide details { background: var(--card); border-radius: 16px; box-shadow: inset 0 0 0 .5px var(--rule); }
+.jb-guide summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; min-height: 56px; }
+.jb-guide summary::-webkit-details-marker { display: none; }
+.jb-guide summary .n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--rc) 16%, transparent); color: var(--hi); font: 700 14px var(--display); }
+.jb-guide details[open] summary .n { background: var(--rc); color: #fff; }
+#v-jobs.jb-dk .jb-guide details[open] summary .n { color: #000; }
+.jb-guide summary .t { font: 700 16.5px/1.2 var(--display); letter-spacing: -.015em; color: var(--hi); }
+.jb-guide summary .ch { color: var(--dim); transition: transform .2s; font-size: 20px; }
+.jb-guide details[open] summary .ch { transform: rotate(90deg); }
+.jb-guide .gb { padding: 0 16px 16px 62px; font-size: 15px; }
+.jb-guide .gb p { margin: 0; }
+.jb-guide .tip { margin-top: 8px; font: 600 14px/1.4 var(--display); color: var(--hi); border-left: 3px solid var(--rc); padding-left: 10px; }
+.jb-guide .gl { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+@media (max-width: 699px) { .jb-guide .gb { padding: 0 14px 14px; } }
+
+/* certificates, videos, tracker, links */
+.jb-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1099px) { .jb-g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) { .jb-g3 { grid-template-columns: minmax(0, 1fr); } }
+.jb-g3 .card { display: flex; flex-direction: column; gap: 4px; }
+.jb-g3 .card .h3 { font-size: 16.5px; margin: 6px 0 0; }
+.jb-mini { font-size: 14px; color: var(--dim); margin: 0; }
+.jb-tag { align-self: flex-start; font: 600 12px var(--display); padding: 3px 9px; border-radius: 999px; background: var(--faint); color: var(--dim); }
+.jb-tag.free { background: color-mix(in srgb, #2F9E44 18%, transparent); color: #237A35; }
+#v-jobs.jb-dk .jb-tag.free { color: #8CE99A; }
+.jb-steps { margin: 6px 0 0; padding-left: 20px; font-size: 14px; } .jb-steps li { margin: 3px 0; }
+.jb-g3 .card .act { margin-top: auto; padding-top: 10px; }
+.jb-vid { flex-direction: row !important; align-items: center; gap: 12px !important; text-decoration: none; }
+.jb-vid .th { flex: none; width: 112px; aspect-ratio: 16/9; border-radius: 12px; background: linear-gradient(135deg, var(--rd), color-mix(in srgb, var(--rd) 40%, #000)); display: grid; place-items: center; }
+.jb-vid .th svg { width: 28px; height: 28px; fill: #fff; }
+.jb-vid .h3 { margin: 0 !important; }
+.jb-prog { display: flex; gap: 4px; margin: 10px 0 0; flex-wrap: wrap; }
+.jb-prog button { flex: 1 1 56px; border: 0; padding: 8px 0; min-height: 36px; font: 600 11.5px var(--display); border-radius: 8px; background: var(--faint); color: var(--dim); cursor: pointer; }
+.jb-prog button.on { background: var(--rc); color: #fff; }
+#v-jobs.jb-dk .jb-prog button.on { color: #000; }
+.jb-links { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 900px; }
+.jb-links a { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 14px; min-height: 44px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 .5px var(--rule); text-decoration: none; font: 600 14px var(--display); }
+@media (max-width: 699px) { .jb-links { grid-template-columns: minmax(0, 1fr); } }
+
+/* resume */
+.jb-resg { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 899px) { .jb-resg { grid-template-columns: minmax(0, 1fr); } }
+.jb-paper { background: #fff; color: #1a1a1a; border-radius: 6px; padding: 30px 36px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); font: 400 12.5px/1.45 var(--text); }
+.jb-paper h4 { margin: 0; font: 700 21px var(--display); letter-spacing: -.02em; text-align: center; color: #111; }
+.jb-paper .ct { text-align: center; color: #555; font-size: 12px; }
+.jb-paper h5 { font: 700 11px var(--display); letter-spacing: .06em; text-transform: uppercase; border-bottom: 1.5px solid var(--rc); margin: 14px 0 6px; padding-bottom: 2px; color: #333; }
+.jb-paper .r { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; } .jb-paper .r span { color: #666; }
+.jb-paper ul { margin: 3px 0 6px; padding-left: 18px; }
+@media (max-width: 699px) { .jb-paper { padding: 20px 16px; font-size: 12px; } }
+.jb-notes { display: grid; gap: 10px; }
+.jb-notes .card { border-left: 4px solid var(--rc); }
+.jb-notes .card p { margin: 4px 0 0; font-size: 14px; color: var(--dim); }
+
 </style>
 </head>
 <body>
@@ -671,7 +855,8 @@ input[type="checkbox"]:checked + span { color: var(--dim); }
       <a class="sec" data-p="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5"/></svg><span class="L">Home</span></a>
       <a class="sec" data-p="classes" href="#classes"><span class="L">Classes</span></a>
       <a class="sec" data-p="explore" href="#explore"><span class="L">Explore</span></a>
-      <a class="sec" data-p="standout" href="#standout"><span class="L">Stand out</span></a>
+      <a class="sec" data-p="standout" href="#standout"><span class="L"><span class="lg">Stand out</span><span class="sh">Shine</span></span></a>
+      <a class="sec" data-p="jobs" href="#jobs"><span class="L"><span class="lg">Job Search</span><span class="sh">Jobs</span></span></a>
     </nav>
     <button class="iconbtn fglass" type="button" id="themeBtn" aria-label="Switch light or dark"></button>
   </div>
@@ -922,6 +1107,103 @@ input[type="checkbox"]:checked + span { color: var(--dim); }
     </section>
   </div>
 </section>
+<!-- ======================= JOB SEARCH ======================= -->
+<section class="view" data-view="jobs" id="v-jobs" hidden>
+  <div class="col">
+    <section class="sect first jb-bar" id="jbBar" data-pane="all" hidden>
+      <button class="btn sm" type="button" id="jbBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All routes</button>
+      <span class="jb-cur" id="jbCur"></span>
+    </section>
+
+    <section class="sect first center" id="jb-routes" data-sec data-pane="jb-routes">
+      <div class="k">Job Search</div>
+      <h1 class="giant">Every way into pathology</h1>
+      <p class="lede">Eight routes, from lab work you can start in months to the doctor who signs the diagnosis. Tap one to open its own guide, map, resume, certificates and links.</p>
+      <div class="jb-deck" id="jbDeck"></div>
+      <p class="jb-src">Pay is the national median for 2025 from the Bureau of Labor Statistics, or O*NET for pathologists. Histotech and cytotech share the lab technologist figure. The bar shows how close the work sits to the microscope and the pathologist.</p>
+    </section>
+
+    <section class="sect first" id="jb-path" data-sec data-pane="jb-path">
+      <div class="jb-in">
+        <div class="jb-hero">
+          <div>
+            <div class="k" id="jbKick"></div>
+            <h1 class="giant" id="jbName"></h1>
+            <p class="lede" id="jbLine"></p>
+            <div class="jb-facts" id="jbFacts"></div>
+          </div>
+          <div class="jb-emb" id="jbEmb"></div>
+        </div>
+      </div>
+    </section>
+    <section class="sect" id="jb-steps" data-sec data-pane="jb-path">
+      <div class="jb-in">
+        <div class="jb-hd"><h2 class="h2 sm">The path</h2><p class="jb-sub">You are at stop 1. Every stop has a step in the Guide.</p></div>
+        <div class="jb-jour" id="jbJour"></div>
+      </div>
+    </section>
+    <section class="sect" id="jb-day" data-sec data-pane="jb-path">
+      <div class="jb-in">
+        <div class="jb-hd"><h2 class="h2 sm">A day at work</h2></div>
+        <div class="jb-day" id="jbDay"></div>
+      </div>
+    </section>
+    <section class="sect" id="jb-watch" data-sec data-pane="jb-path">
+      <div class="jb-in">
+        <div class="jb-hd"><h2 class="h2 sm">Watch</h2><p class="jb-sub">Short videos from hospitals and labs. They open on YouTube.</p></div>
+        <div class="jb-g3" id="jbVids"></div>
+      </div>
+    </section>
+
+    <section class="sect first" id="jb-map" data-sec data-pane="jb-map">
+      <div class="jb-in">
+        <div class="jb-hd"><h2 class="h2 sm">Where the jobs are</h2><p class="jb-sub" id="jbMapSub"></p></div>
+        <div class="jb-mapw">
+          <div>
+            <div class="jb-map" id="jbMap" role="group" aria-label="US states"></div>
+            <div class="jb-leg" id="jbLeg"></div>
+            <p class="jb-mini jb-hint" style="margin-top:10px">Tap a state for its full report.</p>
+            <p class="jb-src">Outlook: US Department of Labor state projections (My Next Move), read Dec 7, 2026. Pathologist counts: Bureau of Labor Statistics, May 2023. Job searches open Indeed in a new tab and are always current.</p>
+          </div>
+          <aside class="jb-rep" id="jbRep" aria-live="polite"></aside>
+        </div>
+      </div>
+      <div class="jb-scrim" id="jbScrim"></div>
+    </section>
+
+    <section class="sect first" id="jb-guide" data-sec data-pane="jb-guide">
+      <div class="jb-in">
+        <div class="jb-hd"><h2 class="h2 sm">Step by step</h2><p class="jb-sub">Open a step for the why, a tip and the official link.</p></div>
+        <div class="jb-guide" id="jbGuide"></div>
+      </div>
+    </section>
+    <section class="sect" id="jb-certs" data-sec data-pane="jb-guide">
+      <div class="jb-in">
+        <div class="jb-hd"><h2 class="h2 sm">Certificates</h2><p class="jb-sub">Fees as listed on each official page, Dec 7, 2026.</p></div>
+        <div class="jb-g3" id="jbCerts"></div>
+      </div>
+    </section>
+    <section class="sect" id="jb-track" data-sec data-pane="jb-guide">
+      <div class="jb-in">
+        <div class="jb-hd"><h2 class="h2 sm">Tracker</h2><p class="jb-sub">Tap where you are. Saved on this device.</p></div>
+        <div class="jb-g3" id="jbTrack"></div>
+      </div>
+    </section>
+    <section class="sect" id="jb-links" data-sec data-pane="jb-guide">
+      <div class="jb-in">
+        <div class="jb-hd"><h2 class="h2 sm">Official links</h2></div>
+        <ul class="jb-links" id="jbLinks"></ul>
+      </div>
+    </section>
+
+    <section class="sect first" id="jb-res" data-sec data-pane="jb-res">
+      <div class="jb-in">
+        <div class="jb-hd"><h2 class="h2 sm">A resume for this route</h2><p class="jb-sub">Sample content to show the shape. Keep it to one page.</p></div>
+        <div class="jb-resg"><div class="jb-paper" id="jbPaper"></div><div class="jb-notes" id="jbNotes"></div></div>
+      </div>
+    </section>
+  </div>
+</section>
 <div class="col foottheme"><button class="btn sm" type="button" id="themeBtn2"></button></div>
 </main>
 
@@ -943,6 +1225,7 @@ input[type="checkbox"]:checked + span { color: var(--dim); }
   function $(id) { return document.getElementById(id); }
 
   var I = {
+    map: '<svg viewBox="0 0 24 24"><path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg>',
     home: '<svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5"/></svg>',
     compass: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
     arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
@@ -2977,7 +3260,8 @@ input[type="checkbox"]:checked + span { color: var(--dim); }
     home: [['h-areas', 'compass', 'Topics'], ['h-hero', 'scope', 'Slide'], ['h-next', 'arrow', 'Next step'], ['h-plan', 'cal', 'Plan']],
     classes: [['c-top', 'cells', 'Cells'], ['c-gpa', 'chart', 'GPA'], ['c-add', 'plus', 'Add']],
     explore: [['x-papers', 'book', 'Papers'], ['x-proj', 'scope', 'Projects'], ['x-research', 'flask', 'Research']],
-    standout: [['s-shadow', 'scope', 'Shadow'], ['s-research', 'flask', 'Experience'], ['s-apart', 'star', 'Set apart'], ['s-hours', 'clock', 'Hours'], ['s-time', 'path', 'Timeline']]
+    standout: [['s-shadow', 'scope', 'Shadow'], ['s-research', 'flask', 'Experience'], ['s-apart', 'star', 'Set apart'], ['s-hours', 'clock', 'Hours'], ['s-time', 'path', 'Timeline']],
+    jobs: [['jb-routes', 'compass', 'Routes'], ['jb-path', 'path', 'Path'], ['jb-map', 'map', 'Map'], ['jb-guide', 'book', 'Guide'], ['jb-res', 'pen', 'Resume']]
   };
   var BARS = {}, view = 'home', pane = {}, jumping = 0;
   var XHINT = { 'x-papers': ['Papers', 'real studies about {T}, easiest first. Read the short summary, then tap Read it for the full paper and tick Read when you finish.'],
@@ -3026,6 +3310,7 @@ input[type="checkbox"]:checked + span { color: var(--dim); }
     if (!keep) window.scrollTo(0, 0);
     if (v === 'classes' && id === 'c-top') placeAll();
     if (v === 'explore') { xhint(); if (id === 'x-research') open3D(); else pause3D(); }
+    if (v === 'jobs') JOBS.pane(id);
     toneAll();
   }
   Object.keys(TABS).forEach(function (v) {
@@ -3057,7 +3342,7 @@ input[type="checkbox"]:checked + span { color: var(--dim); }
 
   /* ================= Router: #home, #classes, #explore, #standout, with an optional /view. Old #papers and #projects links still land in Explore. ================= */
   var VIEWS = Object.keys(TABS);
-  function setDye() { var r = document.documentElement; if (view === 'explore') r.dataset.dye = area; else delete r.dataset.dye; if (lab) lab3dSide(); setTimeout(toneAll, 60); }
+  function setDye() { var r = document.documentElement, jd = view === 'jobs' && JOBS.dye(); if (jd) { r.style.setProperty('--dc', jd); r.dataset.dye = 'route'; } else { r.style.removeProperty('--dc'); if (view === 'explore') r.dataset.dye = area; else delete r.dataset.dye; } if (lab) lab3dSide(); setTimeout(toneAll, 60); }
   function route() {
     var h = (location.hash || '').slice(1).split('/'), v = h[0], sub = h[1];
     if (v === 'papers') { v = 'explore'; sub = sub || 'x-papers'; }
@@ -3088,6 +3373,331 @@ input[type="checkbox"]:checked + span { color: var(--dim); }
   window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { placeAll(); refreshBars(); }, 120); });
   window.addEventListener('load', refreshBars);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshBars);
+
+  /* ================= Job Search: eight routes into pathology work. Data checked Dec 7, 2026. ================= */
+  var JOBS = { pane: function () {}, dye: function () { return null; }, paint: function () {} };
+  {
+
+const GRID = {AK:[0,0],ME:[10,0],VT:[9,1],NH:[10,1],WA:[0,2],ID:[1,2],MT:[2,2],ND:[3,2],MN:[4,2],IL:[5,2],WI:[6,2],MI:[7,2],NY:[8,2],RI:[9,2],MA:[10,2],
+OR:[0,3],NV:[1,3],WY:[2,3],SD:[3,3],IA:[4,3],IN:[5,3],OH:[6,3],PA:[7,3],NJ:[8,3],CT:[9,3],
+CA:[0,4],UT:[1,4],CO:[2,4],NE:[3,4],MO:[4,4],KY:[5,4],WV:[6,4],VA:[7,4],MD:[8,4],DE:[9,4],
+AZ:[1,5],NM:[2,5],KS:[3,5],AR:[4,5],TN:[5,5],NC:[6,5],SC:[7,5],DC:[8,5],
+OK:[3,6],LA:[4,6],MS:[5,6],AL:[6,6],GA:[7,6],HI:[0,7],TX:[3,7],FL:[8,7]};
+const NAMES = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington, DC",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+// US Dept of Labor state job outlook (My Next Move, read Dec 7 2026). a above, m average, b below, n no data
+const PATH = {}; "AR CA IN MN NE NH NY OH TX".split(" ").forEach(s=>PATH[s]="a"); "AZ MA NC ND OK OR WV".split(" ").forEach(s=>PATH[s]="m");
+"CO FL GA IA KS MD MI MS NV NJ PA SC VA WA WI".split(" ").forEach(s=>PATH[s]="b");
+const NOW = {}; Object.keys(GRID).forEach(s=>NOW[s]="m"); "ID IL KY LA NJ RI SC WV WI".split(" ").forEach(s=>NOW[s]="a");
+"AK DC HI IA MA MN MO MT NY ND SD VT WY".split(" ").forEach(s=>NOW[s]="b");
+const LAB = {}; Object.keys(GRID).forEach(s=>LAB[s]="m"); "AL KS MA NC ND SD UT WI".split(" ").forEach(s=>LAB[s]="a"); "CA DE DC IL NV NH NJ NY OR VT WY".split(" ").forEach(s=>LAB[s]="b");
+// BLS OEWS May 2023, pathologists employed (only states BLS lists in its top tables; the build uses the full May 2025 file)
+const BLS = {CA:1180,FL:1180,NY:900,TX:890,AZ:620,RI:160,AK:60,IN:490,KY:290,WI:260,IA:50};
+const METROS = {CA:["Los Angeles","San Diego","San Francisco Bay Area","Sacramento","Fresno"],NY:["New York City","Rochester","Albany"],TX:["Houston","Dallas","San Antonio","Austin"],
+FL:["Tampa","Miami","Orlando","Jacksonville"],AZ:["Phoenix","Tucson"],MA:["Boston","Worcester"],WA:["Seattle","Spokane"],OH:["Cleveland","Columbus","Cincinnati"],MN:["Minneapolis","Rochester"],IN:["Indianapolis"]};
+
+const IND = (q, l) => "https://www.indeed.com/jobs?q=" + encodeURIComponent(q) + "&l=" + encodeURIComponent(l);
+const ROUTES = [
+{id:"md", name:"Pathologist", tag:"MD or DO", color:"#C2187A", dark:"#F25CAB", close:5, layer:"PATH", layerName:"Pathologists",
+ q:"pathologist",
+ line:"The doctor who makes the diagnosis from tissue, blood and cells. Every cancer diagnosis goes through one.",
+ facts:[["School","Bachelor's, then MD or DO, then residency"],["After a bachelor's","About 8 years: 4 of med school, then residency"],["Pay","$312,400 median, 2025 (O*NET)"],["License","State medical license and board exam"]],
+ journey:[["Now","Science classes, first lab or clinic job"],["Bachelor's","Biology or chemistry, research hours"],["MCAT","Test, then apply the summer before senior year"],["Med school","4 years, pathology electives"],["Residency","Pathology training, about 4 years"],["Pathologist","Board certified"]],
+ day:[["Morning","At the microscope, signing out the cases from surgery"],["Midday","A frozen section from the operating room: the surgeon waits on the answer"],["Afternoon","Tumor board, explaining a diagnosis to the care team"]],
+ guide:[
+  ["Build the science core","Biology, general chemistry, organic chemistry, physics and biochemistry. Med schools look at these grades first, and they are what the MCAT tests.","Every class you are taking now counts here.",[["AAMC, the med school association","https://www.aamc.org/"]]],
+  ["Get clinical hours","Hospital volunteering, a scribe job or phlebotomy. Med schools want proof you have been around patients and like it.","Start with one steady commitment, a few hours a week, kept for months.",[]],
+  ["Get research hours","A summer research program or a lab at your next school. Pathology is the most research-heavy field in medicine.","Two summer programs fit right now: NIH (deadline Jan 26, 2027, per a listing) and ASIP. Both are in the tracker.",[["NIH Summer Internship Program","https://www.training.nih.gov/research-training/pb/sip/"]]],
+  ["Shadow a pathologist","Ask the hospital lab where you volunteer. A day at the microscope and a frozen section is the best proof this is your field.","A short, polite email to the lab manager is the usual first step.",[]],
+  ["MCAT and the application","Take the MCAT the spring before applying. Applications open the summer before the last year of the bachelor's.","Letters from two science professors and one supervisor.",[]],
+  ["Med school, then the match","Take pathology electives, then apply for pathology residency through the national match.","Board certification comes from the American Board of Pathology.",[["American Board of Pathology","https://www.abpath.org/"]]]],
+ resume:{title:"Pre-medical student, biochemistry",sum:"Pre-medical biochemistry student aiming for pathology. Hands-on lab experience and patient contact.",skills:["Microscopy and slide prep","Specimen handling","Lab safety and documentation","Bilingual (English and Spanish)"],job:["Hospital volunteer","Community hospital","Patient transport and front desk, 4 hours a week","Shadowed the clinical lab and pathology department"]},
+ certs:[["bls"],["gcp"],["cpt1"]],
+ videos:[["5 Reasons to be a Pathologist","College of American Pathologists","https://youtu.be/crq7AHkc3tY","3 min"],["Resident Perspectives: Why Pathology?","University of Michigan Pathology","https://www.youtube.com/watch?v=aad9x7yRJJI","3 min"]],
+ links:[["American Board of Pathology","https://www.abpath.org/"],["AAMC: applying to med school","https://www.aamc.org/"],["College of American Pathologists","https://www.cap.org/"]],
+ track:["nih","asip","vol","scribe"],
+ ca:"California medical license from the Medical Board, after residency."},
+{id:"pa", name:"Pathologists' Assistant", tag:"Master's", color:"#9C36B5", dark:"#D58BEA", close:5, layer:"PATH", layerName:"Pathology departments",
+ q:"pathologists assistant",
+ line:"Works side by side with the pathologist: examines and dissects the tissue from surgery, and helps with autopsies. The closest job to a pathologist without med school.",
+ facts:[["School","Bachelor's, then a 2-year master's"],["After a bachelor's","About 2 years"],["Pay","No federal figure for this title; live postings show it"],["Certification","PA(ASCP), $550 application"]],
+ journey:[["Now","Science classes, first lab job"],["Bachelor's","With the program's prereqs"],["Shadow a PA","Required by many programs"],["Master's","2 years, NAACLS accredited"],["PA(ASCP) exam","Within 5 years of finishing"],["Pathologists' Assistant","In the gross room"]],
+ day:[["Morning","Grossing: describing and cutting the specimens from surgery"],["Midday","Frozen sections with the pathologist while a patient is still in surgery"],["Afternoon","Assisting an autopsy, or teaching residents to gross"]],
+ guide:[
+  ["Learn the prerequisites now","Loma Linda, the program in California, asks for 8 units each of biology, general chemistry and organic chemistry with labs, 4 of microbiology with lab, college algebra and English composition. Biochemistry is preferred.","Your Bio-Chem path already covers most of this.",[["Loma Linda program page","https://llu.edu/academics/programs/school-medicine/pathologists-assistant-mhs"]]],
+  ["Keep a 3.0 or higher","Loma Linda's minimum is a 3.0 cumulative GPA. No GRE.","Strong science grades matter most.",[]],
+  ["Shadow a Pathologists' Assistant","Programs want to see you have watched a PA work in surgical or autopsy pathology, and you write an essay about it.","Ask a hospital lab manager if you can shadow in the gross room.",[]],
+  ["Line up three letters","Two science professors and one person who saw you in a lab or clinic.","Ask at least a month before the deadline.",[]],
+  ["Apply","Loma Linda opened applications Nov 1, 2026, with a final deadline of March 31, 2027 for the class starting autumn 2027. Other programs are listed by NAACLS.","Applications open about a year before the start date.",[["Duke program, for comparison","https://pathology.duke.edu/education/pathologists-assistant-program"]]],
+  ["Get certified","After an accredited program, you take the PA(ASCP) exam. The program counts for 5 years after you finish.","The $550 application fee is paid to ASCP.",[["PA(ASCP) on the ASCP site","https://www.ascp.org/boc/explore-credentials/view-all-credentials/PA"]]]],
+ resume:{title:"Biochemistry student, pre-Pathologists' Assistant",sum:"Biochemistry student preparing for a Pathologists' Assistant master's. Comfortable with tissue, detail and careful documentation.",skills:["Anatomy and dissection lab","Specimen labeling and chain of custody","Microscopy","Medical terminology"],job:["Laboratory assistant","Hospital clinical lab","Received and logged surgical specimens","Shadowed a Pathologists' Assistant in the gross room"]},
+ certs:[["pa"],["bls"],["gcp"]],
+ videos:[["Pathologists' Assistant: My Job","University Hospitals","https://www.youtube.com/watch?v=WcJKW9n1afc","3 min"],["A Day in the Life of a Pathologists' Assistant","Providence Health Care","https://www.youtube.com/watch?v=Ug0ZH46vnpw","1 min"]],
+ links:[["PA(ASCP) certification","https://www.ascp.org/boc/explore-credentials/view-all-credentials/PA"],["Loma Linda Pathologists' Assistant MHS","https://llu.edu/academics/programs/school-medicine/pathologists-assistant-mhs"],["Duke Pathologists' Assistant program","https://pathology.duke.edu/education/pathologists-assistant-program"]],
+ track:["shadow","asip","vol"],
+ ca:"No state license in California; employers ask for PA(ASCP).", caProg:[["Loma Linda University","Loma Linda, 2-year MHS"]]},
+{id:"cls", name:"Clinical Lab Scientist", tag:"Bachelor's + 1 year", color:"#D92D20", dark:"#FF7A6E", close:3, layer:"LABT", layerName:"Lab technologists",
+ q:"clinical laboratory scientist",
+ line:"Runs the blood, infection and DNA tests that pathologists and doctors rely on.",
+ facts:[["School","Bachelor's with set science units"],["After a bachelor's","1 year of training"],["Pay","$62,930 median, 2025 (BLS, lab technologists and technicians)"],["License","California CLS license (CDPH)"]],
+ journey:[["Now","Science classes"],["Bachelor's","16 chem, 16 bio, 3 physics, math or stats"],["Trainee license","From CDPH Lab Field Services"],["Training year","52 weeks in a hospital lab"],["Exam","ASCP MLS, plus a state law quiz"],["Licensed CLS","Hospital or reference lab"]],
+ day:[["Morning","Blood counts and smears in hematology"],["Midday","Blood bank: matching units for a surgery"],["Afternoon","Microbiology: reading cultures to find the infection"]],
+ guide:[
+  ["Match the state's science units","California asks for 16 units of chemistry (including analytical and clinical chemistry or biochemistry), 16 of biology (including microbiology, hematology and immunology), and 3 of physics, math or statistics.","Rules in effect since January 1, 2025.",[["CDPH CLS license page","https://www.cdph.ca.gov/Programs/OSPHLD/LFS/Pages/CLS.aspx"]]],
+  ["Finish the bachelor's","Biology, chemistry or a clinical science degree. Fresno State's advising center keeps a CLS course list.","Plan electives to cover hematology and immunology.",[["Fresno State pathway to CLS","https://csm.fresnostate.edu/arc/documents/pathway-to-cls.pdf"]]],
+  ["Get the trainee license","Apply to CDPH Lab Field Services with official transcripts sent straight from each school.","You need it before a training program can take you.",[["CDPH CLS trainee page","https://www.cdph.ca.gov/Programs/OSPHLD/LFS/Pages/CLS-Trainee.aspx"]]],
+  ["Win a training spot","A 52-week program in a hospital lab. Spots are competitive, so lab experience helps.","CSU programs in San Francisco, San Jose and Los Angeles run them. Cal State LA takes applications Oct 1, 2026 to Jan 15, 2027. The SF State page still shows last cycle's dates, so check with them.",[["SF State CLS program","https://cls.sfsu.edu"],["San Jose State CLS","https://www.sjsu.edu/biology/programs/cls/"]]],
+  ["Pass the exam, get licensed","Take the ASCP MLS exam near the end of training, pass the California law quiz, then apply for the license.","You can register for the exam up to 2 weeks before training ends.",[]]],
+ resume:{title:"Biochemistry student, pre-Clinical Lab Scientist",sum:"Biochemistry student preparing for California CLS training. Careful, accurate bench work and quality checks.",skills:["Pipetting and serial dilutions","Microscopy and blood smears","Quality control logs","Lab safety (OSHA bloodborne pathogens)"],job:["Phlebotomy technician","Outpatient lab","Collected and processed blood samples","Kept specimen rejection rate low through careful labeling"]},
+ certs:[["mls"],["cpt1"],["bls"]],
+ videos:[["Medical and Clinical Lab Technologists","CareerOneStop, US Dept. of Labor","https://www.youtube.com/watch?v=tm2KBoKns78","2 min"],["A Day in the Life of a Medical Laboratory Scientist","UVA Health","https://www.youtube.com/watch?v=8sUafdI2240","4 min"]],
+ links:[["CDPH: CLS license","https://www.cdph.ca.gov/Programs/OSPHLD/LFS/Pages/CLS.aspx"],["CDPH: CLS trainee license","https://www.cdph.ca.gov/Programs/OSPHLD/LFS/Pages/CLS-Trainee.aspx"],["Fresno State pathway to CLS (PDF)","https://csm.fresnostate.edu/arc/documents/pathway-to-cls.pdf"],["Cal State LA CLS certificate","https://www.calstatela.edu/page/clinical-laboratory-scientist-certificate-0"]],
+ track:["clstrain","cpt1job","vol"],
+ ca:"California requires a CLS license (CDPH Lab Field Services).", caProg:[["SF State","Bay Area, CLS training"],["San Jose State","Bay Area, CLS certificate"],["Cal State LA","Los Angeles, CLS certificate"]]},
+{id:"histo", name:"Histotechnologist", tag:"Associate or bachelor's", color:"#7048E8", dark:"#A88BFF", close:4, layer:"LABT", layerName:"Lab technologists",
+ q:"histotechnician",
+ line:"Turns tissue into the thin, stained glass slides that pathologists read. Hands-on work with real craft to it.",
+ facts:[["School","Associate (HT) or bachelor's (HTL)"],["Fastest start","A 2-year associate program"],["Pay","$62,930 median, 2025 (BLS lab group)"],["Certification","HT(ASCP) $235, HTL(ASCP) $260"]],
+ journey:[["Now","Biology and chemistry"],["Program","Accredited histotechnology program"],["Clinical hours","In a hospital histology lab"],["HT(ASCP) exam","Histotechnician"],["Bachelor's","Then HTL(ASCP)"],["Histotechnologist","Lead or specialist"]],
+ day:[["Morning","Embedding tissue and cutting sections a few microns thick"],["Midday","Staining, including special stains the pathologist asks for"],["Afternoon","Checking every slide before it goes to the pathologist"]],
+ guide:[
+  ["Pick a route to the HT exam","Route 1: finish an accredited histotechnician program. Route 2: 60 college units with 12 in biology and chemistry, plus 1 year working in a histology lab.","Your current units already count toward route 2.",[["HT(ASCP) on the ASCP site","https://ascp.org/boc/explore-credentials/view-all-credentials/HT"]]],
+  ["Look at Mt. SAC","California's accredited histotechnology program, accredited since 2003. Recent first-year exam pass rates: 91, 91, 79 and 100 percent.","Placement within a year: 82 to 100 percent.",[["Mt. SAC Histotechnology","https://www.mtsac.edu/histotech/"]]],
+  ["Take the HT exam","Apply to ASCP ($235), schedule, pass, and you are a certified histotechnician.","",[]],
+  ["Step up to HTL","With a bachelor's that has 30 units of biology and chemistry, plus experience, you can take HTL(ASCP) ($260).","HTL opens lead and specialist roles.",[["HTL(ASCP) on the ASCP site","https://www.ascp.org/boc/explore-credentials/view-all-credentials/HTL"]]]],
+ resume:{title:"Biology student, histotechnology",sum:"Biology student focused on histotechnology. Steady hands, patience and pride in a clean slide.",skills:["Microtome basics","H&E staining","Tissue processing","Detail and quality checks"],job:["Histology aide","Hospital histology lab","Labeled cassettes and filed slides","Prepared stain racks and reagents"]},
+ certs:[["ht"],["htl"],["bls"]],
+ videos:[["Behind the Scenes: Histotechnologist","Mayo Clinic","https://www.youtube.com/watch?v=bI_frG7TG6E","2 min"],["A Look Inside a Histotechnology Program","The HistoTube","https://www.youtube.com/watch?v=n2Pb86Mv_P8",""]],
+ links:[["HT(ASCP)","https://ascp.org/boc/explore-credentials/view-all-credentials/HT"],["HTL(ASCP)","https://www.ascp.org/boc/explore-credentials/view-all-credentials/HTL"],["Mt. SAC Histotechnology","https://www.mtsac.edu/histotech/"],["National Society for Histotechnology","https://www.nsh.org/career/my-career"]],
+ track:["histoaide","vol"],
+ ca:"Certification is what employers ask for.", caProg:[["Mt. San Antonio College","Walnut, AS in Histotechnology"]]},
+{id:"cyto", name:"Cytotechnologist", tag:"Bachelor's + 1 year", color:"#1C7ED6", dark:"#74B6FF", close:4, layer:"LABT", layerName:"Lab technologists",
+ q:"cytotechnologist",
+ line:"Screens cells under the microscope for cancer and infection, then flags them for the pathologist. Microscope work all day.",
+ facts:[["School","Bachelor's, then a 12-month program"],["Units","20 biology, 8 chemistry, 3 math"],["Pay","$62,930 median, 2025 (BLS lab group)"],["License","California cytotech license and CT(ASCP)"]],
+ journey:[["Now","Biology and chemistry"],["Bachelor's","20 bio, 8 chem, 3 math"],["Program","12 months, CAAHEP accredited"],["CT(ASCP)","National exam"],["CA license","From CDPH"],["Cytotechnologist","At the microscope"]],
+ day:[["Morning","Screening Pap tests and needle samples for abnormal cells"],["Midday","At the bedside with a doctor, checking a sample is good enough"],["Afternoon","Marking cells for the pathologist's final read"]],
+ guide:[
+  ["Cover the units","California asks for a bachelor's with 20 units of biology, 8 of chemistry and 3 of math.","Bio-Chem covers this.",[["CDPH cytotechnologist page","https://www.cdph.ca.gov/Programs/OSPHLD/LFS/Pages/Cytotechnologist.aspx"]]],
+  ["Get into a 12-month program","Programs are few. UC Davis has not taken a student since 2023. UCLA runs a School of Cytology.","Apply to more than one, including out of state. UCLA's usual deadline is March 31 for a fall start.",[["UCLA School of Cytology","https://www.uclahealth.org/departments/pathology/education/allied-health-training/school-cytology"],["CAAHEP cytology programs","https://www.caahep.org/committees-on-accreditation/cytology"]]],
+  ["Pass CT(ASCP)","The national exam after the program.","",[]],
+  ["Apply for the California license","Official transcripts straight to CDPH, proof of the program and the exam. Renew every 2 years.","",[]]],
+ resume:{title:"Biochemistry student, pre-cytotechnology",sum:"Biochemistry student preparing for cytotechnology. Patient, focused microscope work.",skills:["Microscopy","Cell biology","Staining basics","Careful documentation"],job:["Laboratory assistant","Clinical lab","Processed and logged patient samples","Kept the microscope station clean and calibrated"]},
+ certs:[["ct"],["bls"],["gcp"]],
+ videos:[["Behind the Scenes: Cytotechnologists","Mayo Clinic","https://www.youtube.com/watch?v=X5mL84_sidI","2 min"],["A Cytotechnologist at Mayo Clinic","Mayo Clinic","https://www.youtube.com/watch?v=xrlB1R0PY6o","2 min"]],
+ links:[["CDPH: cytotechnologist license","https://www.cdph.ca.gov/Programs/OSPHLD/LFS/Pages/Cytotechnologist.aspx"],["UCLA School of Cytology","https://www.uclahealth.org/departments/pathology/education/allied-health-training/school-cytology"],["CAAHEP: cytology","https://www.caahep.org/committees-on-accreditation/cytology"]],
+ track:["labasst","vol"],
+ ca:"California requires a cytotechnologist license (CDPH).", caProg:[["UCLA School of Cytology","Los Angeles"]]},
+{id:"forensic", name:"Forensic and Autopsy", tag:"Two doors", color:"#D98A00", dark:"#FFC04D", close:3, layer:"FOR", layerName:"Forensic science technicians",
+ q:"forensic autopsy technician",
+ line:"Autopsy rooms and crime labs: where pathology meets the courtroom. One door opens after two years of college, the other after a science degree.",
+ facts:[["Autopsy technician","60 college units or morgue experience"],["Criminalist","Science bachelor's with 8 units chemistry"],["Pay","CA DOJ criminalist starts $4,409 to $5,863 a month"],["License","None; a background check"]],
+ journey:[["Now","Science classes"],["60 units","Autopsy technician door opens"],["Bachelor's","Biology or chemistry"],["Quant analysis","3 units, required for criminalist"],["State exam","Criminalist on CalCareers"],["Crime lab","DNA, toxicology, evidence"]],
+ day:[["Morning","Preparing the autopsy and assisting the forensic pathologist"],["Midday","Logging evidence and specimens, chain of custody"],["Afternoon","In the crime lab: DNA or toxicology analysis"]],
+ guide:[
+  ["Autopsy technician (the sooner door)","Counties ask for about 60 college units in a related field, or a year of morgue work. A California driver's license and a background check too.","Santa Cruz County's job spec is a clear example.",[["Example spec: Coroner Forensic Technician","https://www2.santacruzcountyca.gov/personnel/Specs/RE2spec.html"]]],
+  ["Criminalist (the crime lab door)","California DOJ asks for a degree in a physical or biological science, 8 units of general chemistry and 3 of quantitative analysis.","Seniors can take the exam before graduating.",[["CalCareers: Criminalist exam","https://calcareers.ca.gov/CalHrPublic/Exams/ExamBulletin.aspx?ExamControlId=1663"]]],
+  ["Watch local openings","Fresno County's sheriff and coroner hire forensic staff, sometimes as extra-help.","Extra-help roles are a common first step.",[["Fresno Sheriff jobs","https://fresnosheriff.org/jobs.html"]]]],
+ resume:{title:"Biochemistry student, forensic science",sum:"Biochemistry student drawn to forensic pathology. Calm, exact and careful with evidence.",skills:["Chain of custody","Chemistry lab techniques","Detailed written reports","Bilingual (English and Spanish)"],job:["Lab assistant","College chemistry stockroom","Prepared reagents and logged inventory","Followed hazardous materials procedures"]},
+ certs:[["bls"],["gcp"]],
+ videos:[["Becoming a Forensic Pathologist","National Association of Medical Examiners","https://www.youtube.com/watch?v=gpwV9yACJUc","32 min"]],
+ links:[["CalCareers: Criminalist exam","https://calcareers.ca.gov/CalHrPublic/Exams/ExamBulletin.aspx?ExamControlId=1663"],["Example autopsy tech spec","https://www2.santacruzcountyca.gov/personnel/Specs/RE2spec.html"],["Fresno Sheriff jobs","https://fresnosheriff.org/jobs.html"]],
+ track:["vol"],
+ ca:"No license; a full background check."},
+{id:"research", name:"Research Lab", tag:"Bachelor's", color:"#2F9E44", dark:"#69DB7C", close:2, layer:"BIO", layerName:"Biological technicians",
+ q:"research assistant biology",
+ line:"Runs the experiments behind new tests and treatments. The fastest-growing route here.",
+ facts:[["School","Bachelor's in biology; some take lab experience"],["Growth","7 percent, 2025 to 2035 (BLS)"],["Pay","$57,510 median, May 2025 (BLS)"],["License","None"]],
+ journey:[["Now","Ask a professor about lab work"],["Summer program","Paid research"],["Lab job","At a university or hospital"],["Bachelor's","Biology or biochemistry"],["Research tech","Full-time"],["Next","Grad school, or industry"]],
+ day:[["Morning","Setting up experiments and cell cultures"],["Midday","Running samples and recording data"],["Afternoon","Lab meeting: sharing results with the team"]],
+ guide:[
+  ["Ask professors directly","Most first research jobs come from a short email to a professor whose work you like.","Mention a paper of theirs in one line.",[]],
+  ["Apply to summer programs","NIH and ASIP both take undergraduates. They are paid and look great on any of these routes.","Both are in the tracker.",[["NIH Summer Internship Program","https://www.training.nih.gov/research-training/pb/sip/"]]],
+  ["Add a research certificate","A free Good Clinical Practice course shows you know the rules of human research.","",[]]],
+ resume:{title:"Biochemistry student, research",sum:"Biochemistry student with bench skills, looking for research lab experience.",skills:["Pipetting and solution prep","Lab notebook and data entry","Excel basics","Literature search (PubMed)"],job:["Student lab assistant","College biology department","Prepared lab materials for class sections","Tracked inventory and safety logs"]},
+ certs:[["gcp"],["bls"]],
+ videos:[["Biological Technicians","CareerOneStop, US Dept. of Labor","https://www.youtube.com/watch?v=QEr_X2rDM-0","2 min"],["A Day in the Life of a Laboratory Technician","MilliporeSigma","https://www.youtube.com/watch?v=xCBObthUJkY","6 min"]],
+ links:[["NIH Summer Internship Program","https://www.training.nih.gov/research-training/pb/sip/"],["BLS: biological technicians","https://www.bls.gov/ooh/life-physical-and-social-science/biological-technicians.htm"]],
+ track:["nih","asip","prof"],
+ ca:"No license for most research roles."},
+{id:"now", name:"Start Now", tag:"Months, not years", color:"#1F8A8F", dark:"#45C4CA", close:2, layer:"NOW", layerName:"Phlebotomists",
+ q:"phlebotomist",
+ line:"Paid lab work you can start soon, while school keeps going. Every other route values it.",
+ facts:[["Training","168 hours: 48 class, 120 clinical"],["Cost","$3,395 registration, plus extras"],["Pay","$45,230 median, 2025 (BLS phlebotomists)"],["License","California CPT 1"]],
+ journey:[["Now","Get a BLS CPR card"],["Orientation","Free, required"],["Program","Saturdays, about 7 weeks"],["Exam","National phlebotomy exam"],["CPT 1","License from CDPH"],["First lab job","Paid, part time"]],
+ day:[["Morning","Drawing blood for outpatients before work"],["Midday","Labeling and spinning down samples"],["Afternoon","Hospital rounds or specimen processing"]],
+ guide:[
+  ["Go to the orientation","The local training institute requires a free orientation. Seats go by lottery because demand is high.","The page lists cohorts only through June 2026, so ask for the next dates.",[["Phlebotomy program page","https://www.reedleycollege.edu/academics/training-institute/phlebotomy.html"]]],
+  ["Get ready to start","A BLS CPR card, background check, drug screen, immunizations and a high school diploma.","The BLS card helps on every route anyway.",[["AHA BLS classes","https://cpr.heart.org/"]]],
+  ["Finish the program and exam","48 hours of class and 120 clinical hours, then a national exam.","",[]],
+  ["Apply for CPT 1","California's phlebotomy license, from CDPH.","",[["CDPH CPT 1 page","https://www.cdph.ca.gov/Programs/OSPHLD/LFS/Pages/Phlebotomist-CPTI.aspx"]]]],
+ resume:{title:"Phlebotomy Technician I",sum:"Certified phlebotomist and biochemistry student. Calm with patients, exact with samples.",skills:["Venipuncture and capillary draws","Specimen labeling and processing","Patient ID and HIPAA","Bilingual (English and Spanish)"],job:["Phlebotomy technician","Outpatient lab","Drew 30+ patients a shift","Kept labeling errors at zero"]},
+ certs:[["cpt1"],["bls"]],
+ videos:[["Phlebotomists Career Video","CareerOneStop, US Dept. of Labor","https://www.youtube.com/watch?v=A3c4BlLri_U","1 min"],["A Day in the Life of a Phlebotomist","UnityPoint Health","https://www.youtube.com/watch?v=odY6sYe0pRA","1 min"]],
+ links:[["Phlebotomy program page","https://www.reedleycollege.edu/academics/training-institute/phlebotomy.html"],["Madera College phlebotomy","https://maderacollege.edu/academics/training-institute/phlebotomy.html"],["CDPH CPT 1","https://www.cdph.ca.gov/Programs/OSPHLD/LFS/Pages/Phlebotomist-CPTI.aspx"],["BLS: phlebotomists","https://www.bls.gov/ooh/healthcare/phlebotomists.htm"]],
+ track:["cpt1job","vol"],
+ ca:"California requires a CPT 1 license to draw blood."}];
+
+const CERTS = {
+ bls:["BLS for Healthcare Providers","American Heart Association","paid","Class fee varies","CPR for clinical settings. Most hospitals and labs ask for it.",["Find a class on the AHA site","Pick BLS Provider, in person or blended","Pass the skills check","Card by email, good for 2 years"],"https://cpr.heart.org/"],
+ gcp:["Good Clinical Practice","NIDA Clinical Trials Network","free","No fee listed","Online course on running research safely, 4 to 6 hours. A strong line on any research resume. The course page lists no fee, so check before signing up.",["Make an account","Finish the modules and pass the quizzes with 80%","Download the certificate, good for 3 years"],"https://gcp.nidatraining.org/"],
+ cpt1:["Phlebotomy Technician I (CPT 1)","California Dept. of Public Health","paid","Program $3,395 plus fees","The license to draw blood in California, a paid lab job you can hold through school.",["Finish an approved program","Pass a national exam","Apply to CDPH"],"https://www.cdph.ca.gov/Programs/OSPHLD/LFS/Pages/Phlebotomist-CPTI.aspx"],
+ pa:["Pathologists' Assistant, PA(ASCP)","ASCP Board of Certification","paid","$550 application","The national certification after an accredited PA master's.",["Finish an accredited PA program","Apply within 5 years","Pass the exam"],"https://www.ascp.org/boc/explore-credentials/view-all-credentials/PA"],
+ mls:["Medical Laboratory Scientist, MLS(ASCP)","ASCP Board of Certification","paid","$260 application","The exam California accepts for the CLS license.",["Finish the 52-week training","Register up to 2 weeks before it ends","Pass the exam"],"https://www.ascp.org/boc/explore-credentials/view-all-credentials/MLS"],
+ ht:["Histotechnician, HT(ASCP)","ASCP Board of Certification","paid","$235 application","The first histology certification. An associate path gets you there.",["Program or 60 units plus 1 year in a histology lab","Apply to ASCP","Pass the exam"],"https://ascp.org/boc/explore-credentials/view-all-credentials/HT"],
+ htl:["Histotechnologist, HTL(ASCP)","ASCP Board of Certification","paid","$260 application","The bachelor's level histology certification.",["Bachelor's with 30 units bio and chem","Program or experience","Pass the exam"],"https://www.ascp.org/boc/explore-credentials/view-all-credentials/HTL"],
+ ct:["Cytotechnologist, CT(ASCP)","ASCP Board of Certification","paid","$260 application","Needed for the California cytotech license.",["Finish a 12-month accredited program","Apply to ASCP","Pass the exam"],"https://www.ascp.org/boc/explore-credentials/view-all-credentials/CT"]};
+
+const OPPS = {
+ nih:["NIH Summer Internship Program","Paid summer research at the NIH, May 10 to Aug 31, 2027. Community college students can apply. A listing gives Jan 26, 2027 as the deadline; confirm on the NIH page.","Research","https://www.training.nih.gov/research-training/pb/sip/"],
+ asip:["ASIP Summer Research in Pathology","Summer research in a pathology lab, from the American Society for Investigative Pathology.","Pathology","https://www.asip.org/membership-community/awards-and-honors/undergraduate-student-scholar-awards/asip-summer-research-opportunity-program-in-pathology-sropp/"],
+ vol:["Hospital volunteering","Steady patient contact close to home. Steps already live in Stand out.","Clinical",""],
+ scribe:["Medical scribe","Paid clinical hours that med schools count.","Clinical",""],
+ shadow:["Shadow a Pathologists' Assistant","Required by PA programs. Ask a hospital lab manager.","Shadowing",""],
+ clstrain:["CLS training program","The 52-week hospital training. Apply in the last year of the bachelor's.","Training","https://www.cdph.ca.gov/Programs/OSPHLD/LFS/Pages/CLS-Trainee.aspx"],
+ cpt1job:["First phlebotomy job","After CPT 1: outpatient labs and hospitals.","Paid job",""],
+ histoaide:["Histology aide","Helps prepare slides; a way into the lab before the program.","Paid job",""],
+ labasst:["Lab assistant","Specimen processing; often no license needed.","Paid job",""],
+ prof:["Email a professor","Ask to help in a research lab for credit or pay.","Research",""]};
+
+const FOR = {}; "AZ CA CO FL ID MD NV NM VA WY".split(" ").forEach(s=>FOR[s]="a"); "GA IN LA MI MS MO MT NE NY NC TX UT VT WA WV WI".split(" ").forEach(s=>FOR[s]="m"); "AL AR CT IL IA KY ME MA MN NJ ND OH OK OR PA SC SD TN".split(" ").forEach(s=>FOR[s]="b");
+const BIO = {}; Object.keys(GRID).forEach(s=>BIO[s]="b"); "AK CO HI ME MD MA MT NE ND OR VT WA WI WY".split(" ").forEach(s=>BIO[s]="a"); "CA CT DE ID IA MN NY NC OH PA SD TN UT VA".split(" ").forEach(s=>BIO[s]="m");
+  const JB_CARD = {
+   now: {c: "#16737A", bl: "Paid lab work you can start soon, while school keeps going.", school: "About 168 training hours, then a state license", pay: "$45,230 median"},
+   md: {c: "#A8146A", bl: "The doctor who makes the diagnosis from tissue, blood and cells.", school: "Bachelor's, then MD or DO and residency", pay: "$312,400 median"},
+   pa: {c: "#8A2DA1", bl: "Works side by side with the pathologist on surgery tissue and autopsies.", school: "Bachelor's, then a 2-year master's", pay: "No federal figure yet; live postings show it"},
+   cls: {c: "#BB2219", bl: "Runs the blood, infection and DNA tests that doctors rely on.", school: "Bachelor's, then 1 year of training", pay: "$62,930 median"},
+   histo: {c: "#6040D6", bl: "Turns tissue into the thin, stained slides that pathologists read.", school: "2-year associate or a bachelor's", pay: "$62,930 median"},
+   cyto: {c: "#1667B5", bl: "Screens cells under the microscope and flags them for the pathologist.", school: "Bachelor's, then a 12-month program", pay: "$62,930 median"},
+   forensic: {c: "#9A5800", bl: "Autopsy rooms and crime labs, where pathology meets the courtroom.", school: "60 college units, or a science bachelor's", pay: "CA criminalists start at $4,409 a month"},
+   research: {c: "#23803A", bl: "Runs the experiments behind new tests and treatments.", school: "Bachelor's in biology", pay: "$57,510 median"}};
+  const JB_ORDER = ["now", "md", "pa", "cls", "histo", "cyto", "forensic", "research"];
+  const JB_ICON = {
+   md: '<circle cx="11" cy="5" r="2"/><path d="M11 7v7M8 14h6M7 20h12M15 20a6 6 0 0 0-2-11"/>',
+   pa: '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5"/>',
+   cls: '<path d="M7 3v13a3 3 0 0 0 6 0V3M5 3h10M7 10h6M17 6v12"/>',
+   histo: '<rect x="3" y="8" width="18" height="8" rx="1.5"/><ellipse cx="14" cy="12" rx="3.5" ry="2.2"/><path d="M5 10h4"/>',
+   cyto: '<circle cx="9" cy="10" r="5"/><circle cx="9" cy="10" r="1.8"/><circle cx="17" cy="16" r="3.5"/><circle cx="17" cy="16" r="1.2"/>',
+   forensic: '<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20M8 10h4M10 8v4"/>',
+   research: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10"/>',
+   now: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>'};
+  const jbSvg = id => '<svg viewBox="0 0 24 24" aria-hidden="true">' + JB_ICON[id] + '</svg>';
+  const jbWm = id => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">' + JB_ICON[id] + '</svg>') + '")';
+  const LAYERS = {PATH: PATH, LABT: LAB, NOW: NOW, FOR: FOR, BIO: BIO};
+  const WORD = {a: "Above average", m: "Average", b: "Below average", n: "No state data"};
+  const MEAN = {a: "More openings expected than in most states.", m: "About as many openings as most states.", b: "Fewer openings expected than in most states. Still hiring, just more competition.", n: "The state did not publish a projection for this job."};
+  const ST = ["Saved", "Working on it", "Applied", "Interview", "Done"];
+  const meter = n => '<span class="jb-meter" aria-hidden="true">' + [1, 2, 3, 4, 5].map(i => '<i class="' + (i <= n ? "on" : "") + '"></i>').join("") + '</span>';
+  const ext = (href, label, cls) => '<a class="btn sm' + (cls ? " " + cls : "") + '" target="_blank" rel="noopener" href="' + esc(href) + '">' + esc(label) + '</a>';
+  const byId = id => ROUTES.filter(r => r.id === id)[0];
+  let cur = byId(load("susie-jobs-route", "now")) || byId("now"), onRoute = false, selState = null;
+  const phone = () => !!(window.matchMedia && matchMedia("(max-width: 699px)").matches);
+
+  function paint() {
+   const v = $("v-jobs"), d = isDark();
+   v.classList.toggle("jb-dk", d);
+   v.style.setProperty("--rc", d ? cur.dark : JB_CARD[cur.id].c);
+   v.style.setProperty("--rd", JB_CARD[cur.id].c);
+  }
+
+  /* the deck */
+  $("jbDeck").innerHTML = JB_ORDER.map(id => {
+   const r = byId(id), k = JB_CARD[id];
+   return '<button class="jb-dc ' + id + '" type="button" data-r="' + id + '" aria-label="' + esc(r.name) + ', closeness to the pathologist ' + r.close + ' of 5" style="--c:' + k.c + ';--wm:' + jbWm(id) + '">'
+    + '<span class="rw"><span class="em">' + jbSvg(id) + '</span>' + (id === "now" ? '<span class="pl">Start here</span>' : '') + '<span class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></span>'
+    + '<h3>' + esc(r.name) + '</h3><p class="bl">' + esc(k.bl) + '</p>'
+    + '<dl><div><dt>School</dt><dd>' + esc(k.school) + '</dd></div><div><dt>Pay</dt><dd>' + esc(k.pay) + '</dd></div></dl>'
+    + '<span class="jb-mt">' + meter(r.close) + '<span>Close to the pathologist</span></span></button>';
+  }).join("");
+  $("jbDeck").addEventListener("click", e => { const b = e.target.closest(".jb-dc"); if (b) openRoute(b.dataset.r); });
+  $("jbBack").addEventListener("click", () => goPane("jb-routes"));
+
+  function goPane(id) {
+   const bar = BARS.jobs; bar.set(bar.g.querySelector('[data-go="' + id + '"]'));
+   showPane("jobs", id);
+  }
+  function openRoute(id) {
+   cur = byId(id) || cur; store("susie-jobs-route", cur.id);
+   renderRoute(); goPane("jb-path");
+  }
+
+  /* the map */
+  function tiles() {
+   const L = LAYERS[cur.layer];
+   $("jbMap").innerHTML = Array.from({length: 88}, (_, i) => {
+    const x = i % 11, y = Math.floor(i / 11), s = Object.keys(GRID).filter(k => GRID[k][0] === x && GRID[k][1] === y)[0];
+    return s ? '<button type="button" class="t ' + (L[s] || "n") + (s === selState ? " sel" : "") + '" data-s="' + s + '" aria-label="' + NAMES[s] + ', ' + WORD[L[s] || "n"] + '">' + s + '</button>' : '<span></span>';
+   }).join("");
+   const sw = {a: "background:var(--rc)", m: "background:color-mix(in srgb,var(--rc) 42%,var(--card))", b: "background:color-mix(in srgb,var(--rc) 14%,var(--card))", n: "background:repeating-linear-gradient(45deg,var(--rule) 0 3px,transparent 3px 6px)"};
+   $("jbLeg").innerHTML = ["a", "m", "b", "n"].map(v => '<span><i style="' + sw[v] + '"></i>' + WORD[v] + '</span>').join("");
+   $("jbMapSub").textContent = "Colored by the job outlook for " + cur.layerName.toLowerCase() + ". Tap a state.";
+  }
+  function startReport() {
+   const L = LAYERS[cur.layer], top = Object.keys(L).filter(s => L[s] === "a" && NAMES[s]);
+   $("jbRep").innerHTML = '<div class="rh"><div><div class="jb-k">State report</div><div class="nm">Pick a state</div></div></div><div class="rb"><p class="jb-mini">Strongest states for ' + esc(cur.layerName.toLowerCase()) + ':</p><div class="jb-rank">' + top.map(s => '<button type="button" data-s="' + s + '">' + NAMES[s] + '<span class="jb-badge a">Above average</span></button>').join("") + '</div></div>';
+  }
+  function report(s) {
+   const L = LAYERS[cur.layer], v = L[s] || "n", ca = s === "CA", metros = METROS[s] || [];
+   const lic = ca ? (cur.ca || "Check the state board.") : "Rules differ by state. Check the state's lab or medical board.";
+   const bls = BLS[s] ? BLS[s].toLocaleString() + " (May 2023)" : "Not in the BLS top lists";
+   const peers = ROUTES.filter(r => r.id !== cur.id && LAYERS[r.layer][s] === "a").map(r => r.name).slice(0, 3);
+   $("jbRep").innerHTML = '<div class="rh"><div><div class="jb-k">State report · ' + esc(cur.name) + '</div><div class="nm">' + NAMES[s] + '</div><span class="jb-badge ' + v + '">' + WORD[v] + '</span></div><button class="jb-x" id="jbX" type="button" aria-label="Close">×</button></div>'
+    + '<div class="rb"><p class="jb-mini">' + MEAN[v] + ' Measured for ' + esc(cur.layerName.toLowerCase()) + '.</p>'
+    + '<div class="jb-stats"><div><b>Pathologists working here</b><span>' + bls + '</span></div><div><b>License or certificate</b><span>' + esc(lic) + '</span></div></div>'
+    + (peers.length ? '<p class="jb-mini">Also above average here: ' + peers.map(esc).join(", ") + '.</p>' : '')
+    + '<div><div class="jb-k">Live openings</div><ul class="jb-rl">'
+    + '<li><div>' + esc(cur.name) + ' jobs<small>Whole state, on Indeed</small></div>' + ext(IND(cur.q, NAMES[s]), "Search", "jb-btn") + '</li>'
+    + metros.map(m => '<li><div>' + esc(m) + '<small>' + esc(cur.name) + ' jobs near this city</small></div>' + ext(IND(cur.q, m + (m.indexOf(",") > -1 ? "" : ", " + s)), "Search") + '</li>').join("") + '</ul></div>'
+    + (ca && cur.caProg ? '<div><div class="jb-k">Programs in California</div><ul class="jb-rl">' + cur.caProg.map(p => '<li><div>' + esc(p[0]) + '<small>' + esc(p[1]) + '</small></div></li>').join("") + '</ul></div>' : '')
+    + '</div>';
+   $("jbX").addEventListener("click", closeSheet);
+  }
+  function closeSheet() { $("jbRep").classList.remove("open"); $("jbScrim").classList.remove("open"); }
+  function choose(s) { selState = s; tiles(); report(s); if (phone()) { $("jbRep").classList.add("open"); $("jbScrim").classList.add("open"); } }
+  $("jbScrim").addEventListener("click", closeSheet);
+  $("jbMap").addEventListener("click", e => { const t = e.target.closest(".t"); if (t) choose(t.dataset.s); });
+  $("jbRep").addEventListener("click", e => { const b = e.target.closest(".jb-rank button"); if (b) choose(b.dataset.s); });
+
+  /* one route's pages */
+  function renderRoute() {
+   paint();
+   const i = JB_ORDER.indexOf(cur.id);
+   $("jbCur").innerHTML = '<i></i>' + esc(cur.name);
+   $("jbKick").textContent = "Route " + (i + 1) + " of " + JB_ORDER.length + " · " + cur.tag;
+   $("jbName").textContent = cur.name; $("jbLine").textContent = cur.line;
+   $("jbFacts").innerHTML = cur.facts.map(f => '<div><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>').join("");
+   $("jbEmb").innerHTML = jbSvg(cur.id) + '<div class="cl"><span>Close to the pathologist</span>' + meter(cur.close) + '</div>';
+   $("jbJour").innerHTML = cur.journey.map((x, n) => '<div class="jb-stop' + (n === 0 ? " here" : "") + '"><div class="c">' + (n + 1) + '</div><div><b>' + esc(x[0]) + '</b><small>' + esc(x[1]) + '</small></div></div>').join("");
+   $("jbDay").innerHTML = cur.day.map(d => '<div><b>' + esc(d[0]) + '</b>' + esc(d[1]) + '</div>').join("");
+   $("jbVids").innerHTML = cur.videos.map(v => '<a class="card jb-vid" target="_blank" rel="noopener" href="' + esc(v[2]) + '"><span class="th"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span><span class="h3" style="display:block">' + esc(v[0]) + '</span><span class="jb-mini" style="display:block">' + esc(v[1]) + (v[3] ? ' · ' + esc(v[3]) : '') + '</span></span></a>').join("");
+   selState = null; tiles(); startReport(); closeSheet();
+   $("jbGuide").innerHTML = cur.guide.map((g, n) => '<details' + (n === 0 ? " open" : "") + '><summary><span class="n">' + (n + 1) + '</span><span class="t">' + esc(g[0]) + '</span><span class="ch" aria-hidden="true">›</span></summary><div class="gb"><p>' + esc(g[1]) + '</p>' + (g[2] ? '<div class="tip">' + esc(g[2]) + '</div>' : '') + (g[3].length ? '<div class="gl">' + g[3].map(l => ext(l[1], l[0])).join("") + '</div>' : '') + '</div></details>').join("");
+   $("jbCerts").innerHTML = cur.certs.map(c => { const x = CERTS[c[0]]; return '<div class="card"><span class="jb-tag' + (x[2] === "free" ? " free" : "") + '">' + esc(x[3]) + '</span><div class="h3">' + esc(x[0]) + '</div><p class="jb-mini">' + esc(x[1]) + '</p><p class="jb-mini" style="color:var(--fg)">' + esc(x[4]) + '</p><ol class="jb-steps">' + x[5].map(s => '<li>' + esc(s) + '</li>').join("") + '</ol>' + (x[6] ? '<div class="act">' + ext(x[6], "Official page") + '</div>' : '') + '</div>'; }).join("");
+   renderTrack();
+   $("jbLinks").innerHTML = cur.links.map(l => '<li><a target="_blank" rel="noopener" href="' + esc(l[1]) + '">' + esc(l[0]) + '<span aria-hidden="true">↗</span></a></li>').join("");
+   const R = cur.resume;
+   $("jbPaper").innerHTML = '<h4>Your Name</h4><div class="ct">City, CA · email · phone · LinkedIn</div><h5>Summary</h5><div>' + esc(R.sum) + '</div><h5>Education</h5><div class="r"><b>Associate in Science, Biochemistry pathway</b><span>In progress</span></div><div>Key courses: General Chemistry, Biology, Organic Chemistry, Physics</div><h5>Experience</h5><div class="r"><b>' + esc(R.job[0]) + '</b><span>Dates</span></div><div style="color:#555">' + esc(R.job[1]) + '</div><ul><li>' + esc(R.job[2]) + '</li><li>' + esc(R.job[3]) + '</li></ul><h5>Skills</h5><ul>' + R.skills.map(s => '<li>' + esc(s) + '</li>').join("") + '</ul><h5>Certifications</h5><div>' + cur.certs.map(c => esc(CERTS[c[0]][0])).join(" · ") + '</div>';
+   $("jbNotes").innerHTML = [["Lead with the goal", "The summary names this route in one line, so a lab manager knows why you applied."], ["Show bench skills", "Specific skills beat adjectives. Name the technique, the instrument or the stain."], ["Numbers prove it", "How many samples, how many hours a week, how long you stayed. Small numbers still count."], ["One page, one look", "Same font all the way down, dates lined up on the right, and saved as a PDF."]].map(n => '<div class="card"><div class="h3">' + n[0] + '</div><p>' + n[1] + '</p></div>').join("");
+  }
+  function renderTrack() {
+   const saved = load("susie-jobs-track", {});
+   $("jbTrack").innerHTML = cur.track.map(k => { const o = OPPS[k], at = saved[k] == null ? -1 : saved[k]; return '<div class="card"><span class="jb-tag">' + esc(o[2]) + '</span><div class="h3">' + esc(o[0]) + '</div><p class="jb-mini">' + esc(o[1]) + '</p><div class="jb-prog" data-k="' + k + '">' + ST.map((s, j) => '<button type="button" data-j="' + j + '" aria-pressed="' + (at >= j) + '" class="' + (at >= j ? "on" : "") + '">' + s + '</button>').join("") + '</div>' + (o[3] ? '<div class="act">' + ext(o[3], "Open") + '</div>' : '') + '</div>'; }).join("");
+  }
+  $("jbTrack").addEventListener("click", e => {
+   const b = e.target.closest(".jb-prog button"); if (!b) return;
+   const k = b.parentNode.dataset.k, j = +b.dataset.j, saved = load("susie-jobs-track", {});
+   saved[k] = saved[k] === j ? j - 1 : j; store("susie-jobs-track", saved);
+   [].forEach.call(b.parentNode.children, x => { const on = +x.dataset.j <= saved[k]; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+  });
+
+  JOBS.pane = function (id) { onRoute = id !== "jb-routes"; $("jbBar").hidden = !onRoute; if (id !== "jb-map") closeSheet(); setDye(); };
+  JOBS.dye = function () { return onRoute ? cur.color : null; };
+  JOBS.paint = function () { paint(); };
+  themeBtn.addEventListener("click", paint);
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint); } catch (e) {}
+  renderRoute();
+  }
+
+
 
   /* ---------- First paint ---------- */
   ['home', 'fcc', 'transfer', 'med'].forEach(buildClump);
